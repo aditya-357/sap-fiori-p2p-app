@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Fiori — Procure-to-Pay | KIIT University</title>
+    <meta name="description" content="SAP Fiori Procure-to-Pay application for KIIT University computer lab procurement management">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- SAP Fiori Shell Bar -->
+    <header class="shell-bar" id="shellBar">
+        <div class="shell-bar-left">
+            <button class="shell-menu-btn" id="menuToggle" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="shell-logo">
+                <div class="sap-logo-box">SAP</div>
+            </div>
+            <h1 class="shell-title">Procure-to-Pay</h1>
+            <span class="shell-subtitle">KIIT University — Computer Lab Procurement</span>
+        </div>
+        <div class="shell-bar-right">
+            <button class="shell-icon-btn" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button class="shell-icon-btn notification-btn" aria-label="Notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="shell-user">
+                <div class="user-avatar" id="userAvatar">SK</div>
+                <span class="user-name">Student</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+        <!-- Side Navigation -->
+        <nav class="side-nav" id="sideNav">
+            <ul class="nav-list">
+                <li class="nav-item active" data-page="dashboard" id="navDashboard">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-page="requisitions" id="navRequisitions">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Purchase Requisitions</span>
+                </li>
+                <li class="nav-item" data-page="purchaseorders" id="navPurchaseOrders">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Purchase Orders</span>
+                </li>
+                <li class="nav-item" data-page="goodsreceipt" id="navGoodsReceipt">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Goods Receipt</span>
+                </li>
+                <li class="nav-item" data-page="invoices" id="navInvoices">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span>Invoices & Payments</span>
+                </li>
+                <li class="nav-divider"></li>
+                <li class="nav-item" data-page="reports" id="navReports">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports</span>
+                </li>
+                <li class="nav-item" data-page="settings" id="navSettings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+            <!-- P2P Process Flow -->
+            <div class="nav-process-flow">
+                <div class="process-title">P2P Process Flow</div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-dot"></div>
+                        <span>Requisition</span>
+                    </div>
+                    <div class="process-line"></div>
+                    <div class="process-step">
+                        <div class="step-dot"></div>
+                        <span>Purchase Order</span>
+                    </div>
+                    <div class="process-line"></div>
+                    <div class="process-step">
+                        <div class="step-dot"></div>
+                        <span>Goods Receipt</span>
+                    </div>
+                    <div class="process-line"></div>
+                    <div class="process-step">
+                        <div class="step-dot"></div>
+                        <span>Invoice & Pay</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area" id="contentArea">
+            <!-- Content will be dynamically rendered here -->
+        </main>
+    </div>
+
+    <!-- Detail Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container" id="modalContainer">
+            <div class="modal-header" id="modalHeader">
+                <h2 id="modalTitle">Detail View</h2>
+                <button class="modal-close" id="modalClose" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/mockdata.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
